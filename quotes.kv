@@ -1,0 +1,27 @@
+<QuotesScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: "الاقتباسات"
+            font_size: 26
+            bold: True
+            size_hint_y: None
+            height: 50
+
+        Label:
+            text: root.status_message
+            font_size: 16
+            color: 0.6, 0, 0, 1
+            size_hint_y: None
+            height: 30 if root.status_message else 0
+
+        ScrollView:
+            BoxLayout:
+                id: quotes_container
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 10
