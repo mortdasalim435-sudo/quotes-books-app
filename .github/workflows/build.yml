@@ -28,10 +28,13 @@ jobs:
           pip install buildozer cython==0.29.37
 
       - name: Build APK
-        run:
-          export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64 |
-          set -o pipefail
-          yes | buildozer android debug 2>&1 | tee build_log.txt
+  env:
+    JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
+  run: |
+    set -o pipefail
+    yes | buildozer android debug 2>&1 | tee build_log.tx
+
+
 
       - name: Upload build log
         if: always()
